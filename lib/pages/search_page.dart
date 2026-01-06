@@ -27,9 +27,14 @@ class _SearchPageState extends State<SearchPage> {
         body: SafeArea(
       child: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.only(top: 25.h, left: 15.w, right: 15.w),
+              padding:  EdgeInsets.symmetric(horizontal: 12.w,vertical: 12.h),
+              child: Text("SEARCH",style: TextStyle(fontSize: 30),),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: 12.h, left: 12.w, right: 12.w,bottom: 12.h),
               child: TextField(
                 controller: _controller,
                 
