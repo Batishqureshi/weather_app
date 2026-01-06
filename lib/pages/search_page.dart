@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:weather_app/pages/home_page.dart';
+import 'package:weather_app/providers/api_provider.dart';
+import 'package:weather_app/providers/navigation_provider.dart';
+
+class SearchPage extends StatefulWidget {
+  const SearchPage({super.key});
+
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = Provider.of<ApiProvider>(context,listen: false);
+        final navProvider = Provider.of<NavigationProvider>(context,listen: false);
+
+
+
+
+    return Scaffold(
+        body: SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: 25.h, left: 15.w, right: 15.w),
+              child: TextField(
+                controller: _controller,
+                
+                decoration: InputDecoration(
+                    icon: GestureDetector(
+                        onTap: () {
+                          provider.updateText(_controller.text);
+                          provider.performSearch();
+                        },
+                        child: Icon(Icons.search)),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20.r))),
+              ),
+            ),
+            Consumer<ApiProvider>(
+              builder: (context, value, child) {
+                print("rebuild");
+                return ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: value.responseLength,
+                  itemBuilder: (context, index) {
+                    if (value.isSearchDataLoaded == true) {
+                      final cities = value.searchLocations[index];
+                      return GestureDetector(
+                        onTap: () {
+                          value.changeCity(cities.name);
+                          navProvider.setSelectedIndex(0);
+                        },
+                        child: ListTile(
+                          title: Text(cities.name),
+                        ),
+                      );
+                    } else {
+                      const Center(
+                          child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text("Loading, Please Wait......."),
+                          CircularProgressIndicator(
+                            color: Colors.blueGrey,
+                          )
+                        ],
+                      ));
+                    }
+                  },
+                );
+              },
+            )
+          ],
+        ),
+      ),
+    ));
+  }
+}
