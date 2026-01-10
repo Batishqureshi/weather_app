@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:weather_app/pages/home_page.dart';
 import 'package:weather_app/providers/api_provider.dart';
 import 'package:weather_app/providers/navigation_provider.dart';
 
@@ -21,8 +20,6 @@ class _SearchPageState extends State<SearchPage> {
         final navProvider = Provider.of<NavigationProvider>(context,listen: false);
 
 
-
-
     return Scaffold(
         body: SafeArea(
       child: SingleChildScrollView(
@@ -31,7 +28,7 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             Padding(
               padding:  EdgeInsets.symmetric(horizontal: 12.w,vertical: 12.h),
-              child: Text("SEARCH",style: TextStyle(fontSize: 30),),
+              child: const Text("SEARCH",style: TextStyle(fontSize: 30),),
             ),
             Padding(
               padding: EdgeInsets.only(top: 12.h, left: 12.w, right: 12.w,bottom: 12.h),
@@ -44,7 +41,7 @@ class _SearchPageState extends State<SearchPage> {
                           provider.updateText(_controller.text);
                           provider.performSearch();
                         },
-                        child: Icon(Icons.search)),
+                        child: const Icon(Icons.search)),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(20.r))),
               ),
@@ -64,6 +61,7 @@ class _SearchPageState extends State<SearchPage> {
                           navProvider.setSelectedIndex(0);
                         },
                         child: ListTile(
+                          tileColor: Colors.transparent,
                           title: Text(cities.name),
                         ),
                       );

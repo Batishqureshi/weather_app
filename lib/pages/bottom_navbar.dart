@@ -18,17 +18,19 @@ class BottomNavbar extends StatelessWidget {
     return Scaffold(
       body: pages[selectedIndex],
       bottomNavigationBar: CurvedNavigationBar(
-        backgroundColor: isDarkMode ? Color.fromARGB(255,33,33,33) :  Color(0xFFFFFFFF),
+          backgroundColor: isDarkMode
+              ? const Color.fromARGB(255, 33, 33, 33)
+              : const Color(0xFFFFFFFF),
           color: isDarkMode
-              ? Color.fromARGB(255, 29, 27, 32)
-              : Color.fromARGB(255,255,249,196),
+              ? const Color.fromARGB(255, 29, 27, 32)
+              : const Color.fromARGB(255, 255, 249, 196),
           onTap: provider.navigateBottomBar,
           height: 65.0,
           index: selectedIndex,
           items: const [
             Icon(Icons.home, size: 25),
             Icon(Icons.search, size: 25),
-            Icon(Icons.bookmark, size:25)
+            Icon(Icons.bookmark, size: 25)
           ]),
     );
   }

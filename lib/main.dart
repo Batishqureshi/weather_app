@@ -3,12 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weather_app/pages/app_theme.dart';
 import 'package:weather_app/pages/bottom_navbar.dart';
-import 'package:weather_app/pages/home_page.dart';
 import 'package:provider/provider.dart';
 import 'package:weather_app/providers/api_provider.dart';
 import 'package:weather_app/providers/saved_provider.dart';
 import 'package:weather_app/providers/theme_provider.dart';
-import "package:google_fonts/google_fonts.dart";
 import 'package:weather_app/providers/navigation_provider.dart';
 
 void main() async {

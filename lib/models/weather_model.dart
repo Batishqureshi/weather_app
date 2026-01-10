@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 class Weather {
   final Location location;

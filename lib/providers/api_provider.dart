@@ -28,16 +28,22 @@ class ApiProvider with ChangeNotifier {
   String get selectedCity => _selectedCity;
 
   void changeCity(String city) async {
-    _selectedCity = city;
     _isLoaded = false;
     _isFcDataLoaded = false;
-    getData(city);
-    getForecastData(city);
+    notifyListeners();
+
+    _selectedCity = city;
+    await getData(city);
+    await getForecastData(city);
+
+    _isLoaded = true;
+    _isFcDataLoaded = true;
     notifyListeners();
   }
 
   // Get Weather Data
   Future<void> getData(String city) async {
+
     final cityToLoad = city.trim().isNotEmpty ? city : "Mumbai";
     try {
       String url =

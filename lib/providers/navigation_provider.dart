@@ -7,7 +7,7 @@ class NavigationProvider with ChangeNotifier {
   int _selectedIndex = 0;
   int get selectedIndex => _selectedIndex;
 
-  final pages = [HomePage(), SearchPage(), SavePage()];
+  final pages = [const HomePage(), const SearchPage(), const SavePage()];
 
   navigateBottomBar(value) {
     _selectedIndex = value;

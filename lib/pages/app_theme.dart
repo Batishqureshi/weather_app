@@ -8,10 +8,13 @@ class AppTheme {
     appBarTheme: AppBarTheme(
         titleTextStyle:
             GoogleFonts.montserrat(color: Colors.brown.shade600, fontSize: 25),
-        color: Color.fromARGB(255, 255, 249, 196)),
+        color: const Color.fromARGB(255, 255, 249, 196)),
     scaffoldBackgroundColor: Colors.white,
     cardColor: const Color.fromARGB(255, 247, 242, 250),
+    
     listTileTheme: ListTileThemeData(
+              tileColor: const Color.fromARGB(255, 247, 242, 250),
+
         leadingAndTrailingTextStyle:
             GoogleFonts.montserrat(fontSize: 15, color: Colors.brown.shade600,fontWeight: FontWeight.bold)),
     textTheme: TextTheme(
@@ -20,6 +23,8 @@ class AppTheme {
       bodyMedium:
           GoogleFonts.montserrat(fontSize: 25, color: Colors.brown.shade600),
     ),
+    disabledColor: const Color.fromARGB(255, 255, 249, 196),
+  
   );
 
   // Dark Mode
@@ -32,6 +37,7 @@ class AppTheme {
           titleTextStyle:
               GoogleFonts.montserrat(color: Colors.blueGrey, fontSize: 25)),
       listTileTheme: ListTileThemeData(
+        tileColor: const Color.fromARGB(255, 29, 27, 32),
           leadingAndTrailingTextStyle:
               GoogleFonts.montserrat(fontSize: 15, color: Colors.blueGrey,fontWeight: FontWeight.bold)),
       textTheme: TextTheme(
@@ -39,6 +45,8 @@ class AppTheme {
               GoogleFonts.montserrat(fontSize: 30, color: Colors.blueGrey),
           bodyMedium:
               GoogleFonts.montserrat(fontSize: 25, color: Colors.blueGrey),
-          ));
+          ),
+          disabledColor: Colors.blueGrey
+          );
           
 }

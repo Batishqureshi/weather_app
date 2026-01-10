@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import "package:provider/provider.dart";
 import 'package:weather_app/providers/api_provider.dart';
 import 'package:weather_app/providers/theme_provider.dart';
@@ -19,7 +20,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     provider = Provider.of<ApiProvider>(context, listen: false);
@@ -60,10 +60,16 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 children: [
                   const WeatherCard(),
-                  const Text("Forecast"),
+                  Padding(
+                    padding:  EdgeInsets.only(left: 16.w,right: 16.w,top: 16.w,bottom: 16.w),
+                    child: const Text("Forecast"),
+                  ),
                   ForecastCard(),
-                  const Text("Today's Highlights"),
-                  HighlightsTile(),
+                  Padding(
+                    padding: EdgeInsets.only(left: 16.w,right: 16.w,top: 16.w,bottom: 16.w),
+                    child: const Text("Today's Highlights"),
+                  ),
+                  const HighlightsTile(),
                 ],
               ),
             )
