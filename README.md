@@ -1,17 +1,22 @@
-# weather_app
+# Aurora
 
-A Simple Weather App that shows weather and forecast.
+**A Simple Weather App that shows weather and forecast.**
 
 ## Features
 
 - Dark and Light Themes
 - Current Weather and Forecast
-- Highlights such as Sunrise, Sunset, Minimum and Maximum Temperature etcetera.
+- Highlights: Sunrise, Sunset, Min/Max Temperature
 - Search Feature
 - Save Feature
 - Local Storage Caching
 
 ## Screenshots
+
+![Home Screen](screenshots/home_page.png)
+![Search Page](screenshots/search_page.png)
+![Saved Page](screenshots/saved_page.png)
+![Light Mode](screenshots/homepage_light.png)
 
 ## Tech Stack
 
@@ -26,8 +31,6 @@ git clone https://github.com/Batishqureshi/weather_app.git
 cd weather_app
 flutter pub get
 flutter run
+```
 
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
